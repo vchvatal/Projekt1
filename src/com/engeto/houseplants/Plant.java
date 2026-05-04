@@ -96,14 +96,14 @@ public class Plant {
     @Override
     public String toString () {
         return "Název: " + this.name + " " +
-               "Datum poslední zálivky: " + this.planted + " " +
-               "Datum doporučené další zálivky: " + this.watering + " " +
+               "Datum zasazení: " + this.planted + " " +
+               "Datum poslední zálivky: " + this.watering + " " +
                "Frekvence zálivky: " + this.frequencyOfWatering + " " +
                "Poznámky: " + this.notes;
     }
 
     /**
-     * Metoda vrací informace název rostliny, datum poslední zálivky, datum doporučené další zálivky
+     * Metoda vrací informace název rostliny, datum poslední zálivky, datum doporučené další zálivky.
      */
     public String getWateringInfo() {
         return "Název: " + this.name + " Datum poslední zálivky: " + this.watering + " Datum doporučené další zálivky: " + this.watering.plusDays(this.frequencyOfWatering);
