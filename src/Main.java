@@ -3,6 +3,7 @@ import com.engeto.houseplants.Plant;
 import com.engeto.houseplants.exception.PlantException;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -103,6 +104,15 @@ public class Main {
 
             // Výpis seznamu rostlin č. 1 - rostliny k zálivce
             listOfPlants1.getPlantsBeWatered().printPlants ("Seznam rostlin č. 1 - rostliny k zálivce:");
+            System.out.println();
+
+            // Výpis seřazeného seznamu rostli č. 1 podle jména
+            listOfPlants1.sortPlants();
+            listOfPlants1.printPlants("Seznam rostlin č. 1 - seřazený podle jména:");
+            System.out.println();
+
+            listOfPlants1.sortPlants(Comparator.comparing(Plant::getWatering).thenComparing(Plant::getName));
+            listOfPlants1.printPlants("Seznam rostlin č. 1 - seřazený podle data zálivky:");
             // System.out.println();
 
         } catch (PlantException e) {

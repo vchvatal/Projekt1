@@ -4,7 +4,7 @@ import com.engeto.houseplants.exception.PlantException;
 
 import java.time.LocalDate;
 
-public class Plant {
+public class Plant implements Comparable<Plant>{
     private String name;
     private String notes;
     private LocalDate planted;
@@ -114,5 +114,13 @@ public class Plant {
      */
     public void doWateringNow() {
         this.watering = LocalDate.now();
+    }
+
+    /**
+     * Výchozí řazení seznamu rostlin je podle jména rostliny.
+     */
+    @Override
+    public int compareTo(Plant other) {
+        return this.name.compareTo(other.name);
     }
 }

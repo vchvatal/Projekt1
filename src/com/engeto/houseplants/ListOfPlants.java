@@ -1,7 +1,10 @@
 package com.engeto.houseplants;
 
+import com.engeto.houseplants.exception.PlantException;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class ListOfPlants {
@@ -68,6 +71,14 @@ public class ListOfPlants {
             }
         }
         return new ListOfPlants(plantsToBeWatered);
+    }
+
+    public void sortPlants () {
+        plants.sort(null);
+    }
+
+    public void sortPlants (Comparator<Plant> comparator) {
+        plants.sort(comparator);
     }
 
     /**
