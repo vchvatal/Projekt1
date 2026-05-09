@@ -1,5 +1,6 @@
 import com.engeto.houseplants.ListOfPlants;
 import com.engeto.houseplants.Plant;
+import com.engeto.houseplants.Settings;
 import com.engeto.houseplants.exception.PlantException;
 
 import java.time.LocalDate;
@@ -57,7 +58,7 @@ public class Main {
             System.out.println(plant3.getWateringInfo());
             System.out.println();
 
-            // Naplnění seznmů rostlin
+            // Naplnění seznamů rostlin
             ListOfPlants listOfPlants1 = new ListOfPlants();
             listOfPlants1.addPlant(plant1);
             listOfPlants1.addPlant(plant2);
@@ -68,7 +69,6 @@ public class Main {
             ListOfPlants listOfPlants2 = new ListOfPlants(listOfPlants1);
 
             // Výpis původních seznamů rostlin
-
             listOfPlants1.printPlants("Seznam rostlin č. 1 - původní:");
             System.out.println();
             listOfPlants2.printPlants("Seznam rostlin č. 2 - původní:");
@@ -106,17 +106,69 @@ public class Main {
             listOfPlants1.getPlantsBeWatered().printPlants ("Seznam rostlin č. 1 - rostliny k zálivce:");
             System.out.println();
 
-            // Výpis seřazeného seznamu rostli č. 1 podle jména
+            // Výpis seřazeného seznamu rostlin č. 1 podle jména
             listOfPlants1.sortPlants();
             listOfPlants1.printPlants("Seznam rostlin č. 1 - seřazený podle jména:");
             System.out.println();
 
+            // Výpis seřazeného seznamu rostlin č. 1 podle data zálivky a jména
             listOfPlants1.sortPlants(Comparator.comparing(Plant::getWatering).thenComparing(Plant::getName));
-            listOfPlants1.printPlants("Seznam rostlin č. 1 - seřazený podle data zálivky:");
-            // System.out.println();
+            listOfPlants1.printPlants("Seznam rostlin č. 1 - seřazený podle data zálivky a jména:");
+            System.out.println();
+
+            // Kontrolní výpis obsahu souboru "kvetiny.txt"
+            ListOfPlants listOfPlantsFromFile = new ListOfPlants();
+            try {
+                listOfPlantsFromFile.printContentFromFile(Settings.getInputFilenamePlants());
+            } catch (PlantException e) {
+                System.err.println("Chyba při načítání souboru: " + e.getMessage());
+            }
+            System.out.println();
+
+            // Načtení seznamu rostlin ze souboru "kvetiny.txt" + výpis načteného souboru
+            listOfPlantsFromFile.clearPlants();
+            try {
+                listOfPlantsFromFile.loadPlantsFromFile(Settings.getInputFilenamePlants(), Settings.getDelimiter());
+            } catch (PlantException e) {
+                System.err.println("Chyba při načítání souboru: " + e.getMessage());
+            }
+
+            listOfPlantsFromFile.printPlants("Seznam rostlin ze souboru: " + Settings.getInputFilenamePlants());
+            System.out.println();
+
+            // Úprava seznamu a uložení do souboru "kvetiny.txt"
+            listOfPlantsFromFile.getPlant(1).setNotes("Pečlivě zalévat");
+            listOfPlantsFromFile.savePlantsToFile(Settings.getInputFilenamePlants(), Settings.getDelimiter());
+
+            // Načtení seznamu rostlin z upraveného souboru "kvetiny.txt" + výpis načteného souboru
+            listOfPlantsFromFile.clearPlants();
+            try {
+                listOfPlantsFromFile.loadPlantsFromFile(Settings.getInputFilenamePlants(), Settings.getDelimiter());
+            } catch (PlantException e) {
+                System.err.println("Chyba při načítání souboru: " + e.getMessage());
+            }
+            listOfPlantsFromFile.printPlants("Seznam rostlin z upraveného souboru: " + Settings.getInputFilenamePlants());
+            System.out.println();
+
+            // Test vadných souborů
+            listOfPlantsFromFile.clearPlants();
+            try {
+                listOfPlantsFromFile.loadPlantsFromFile(Settings.getInputFilenamePlantsWrongDate(), Settings.getDelimiter());
+            } catch (PlantException e) {
+                System.err.println("Chyba při načítání souboru '" + Settings.getInputFilenamePlantsWrongDate() + "': " + e.getMessage());
+                System.err.println();
+            }
+
+            listOfPlantsFromFile.clearPlants();
+            try {
+                listOfPlantsFromFile.loadPlantsFromFile(Settings.getInputFilenamePlantsWrongFrequency(), Settings.getDelimiter());
+            } catch (PlantException e) {
+                System.err.println("Chyba při načítání souboru '" + Settings.getInputFilenamePlantsWrongFrequency() + "': " + e.getMessage());
+                // System.err.println();
+            }
 
         } catch (PlantException e) {
-            System.out.println(e.getMessage());
+            System.err.println(e.getMessage());
         }
     }
 }
