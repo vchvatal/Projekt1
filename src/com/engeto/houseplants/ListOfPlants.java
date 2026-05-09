@@ -55,10 +55,26 @@ public class ListOfPlants {
     }
 
     /**
+     * Metodat pro odebrání rostliny ze seznamu rostlin na zadaném indexu
+     */
+    public void removePlant(int index) {
+        this.plants.remove(index);
+    }
+
+    /**
      * Metoda pro získání kopie seznamu rostlin.
      */
     public ListOfPlants getCopyOfPlants() {
         return new ListOfPlants(this);
+    }
+
+    /**
+     * Metoda pro výpis informace o zálivce seznamu rostlin.
+     */
+    public void printWateringInfo() {
+        for (Plant plant : this.plants) {
+            System.out.println(plant.getWateringInfo());
+        }
     }
 
     /**
